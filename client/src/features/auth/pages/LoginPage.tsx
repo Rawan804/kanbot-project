@@ -6,7 +6,6 @@ import { SubmitButton } from '../components/SubmitButton';
 import { TextField } from '../components/TextField';
 import { useLogin } from '../hooks/useLogin';
 import { useAuthStore } from '../store';
-import { DEMO_ACCOUNTS } from '../../../mock/accounts';
 
 export function LoginPage() {
   const { field, onSubmit, formError, isSubmitting } = useLogin();
@@ -40,13 +39,13 @@ export function LoginPage() {
           type="email"
           autoComplete="email"
           autoFocus
-          placeholder={DEMO_ACCOUNTS[0].email}
+          placeholder="name@company.com"
           {...field('email')}
         />
         <PasswordField
           label="Password"
           autoComplete="current-password"
-          placeholder={DEMO_ACCOUNTS[0].password}
+          placeholder="••••••••"
           {...field('password')}
         />
 

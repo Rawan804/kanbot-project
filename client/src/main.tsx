@@ -13,7 +13,6 @@ import { MutationFeedback } from './app/providers/MutationFeedback';
 import { ErrorBoundary } from './app/errors/ErrorBoundary';
 import { OfflineStatusBanner } from './app/layouts/OfflineStatusBanner';
 import { FullPageLoader } from './shared/components/FullPageLoader';
-import { MockBadge } from './mock/MockBadge';
 
 initAuth();
 
@@ -22,7 +21,6 @@ createRoot(document.getElementById('root')!).render(
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <OfflineStatusBanner />
-        <MockBadge />
         <MutationFeedback />
         <SmoothScroll />
         <AuthBootstrap>

@@ -62,5 +62,13 @@ export function useZodForm<T extends Record<string, string>>(schema: z.ZodType<T
     }
   };
 
-  return { values, field, formError, isSubmitting, handleSubmit };
+  /** Replace all values at once (used by the demo-account autofill). */
+  const fill = (next: T) => {
+    attempted.current = false;
+    setValues(next);
+    setErrors({});
+    setFormError(null);
+  };
+
+  return { values, field, formError, isSubmitting, handleSubmit, fill };
 }

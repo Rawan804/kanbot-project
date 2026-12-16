@@ -4,11 +4,12 @@ import { FormAlert } from '../components/FormAlert';
 import { PasswordField } from '../components/PasswordField';
 import { SubmitButton } from '../components/SubmitButton';
 import { TextField } from '../components/TextField';
+import { MockModeNotice } from '../components/MockModeNotice';
 import { useLogin } from '../hooks/useLogin';
 import { useAuthStore } from '../store';
 
 export function LoginPage() {
-  const { field, onSubmit, formError, isSubmitting } = useLogin();
+  const { field, onSubmit, formError, isSubmitting, fill } = useLogin();
   const exitReason = useAuthStore((s) => s.exitReason);
   const { search } = useLocation(); 
 
@@ -28,6 +29,7 @@ export function LoginPage() {
         </>
       }
     >
+      <MockModeNotice onPick={(email, password) => fill({ email, password })} />
       <form onSubmit={onSubmit} noValidate>
         {exitReason === 'expired' && (
           <FormAlert tone="info">Your session has expired. Please log in again.</FormAlert>

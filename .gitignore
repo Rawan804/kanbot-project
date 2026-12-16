@@ -11,3 +11,9 @@ storybook-static
 test-results
 *.zip
 *.rar
+*.mp4
+*.zip
+node_modules/
+dist/
+
+Kanbot-Presentation*.html

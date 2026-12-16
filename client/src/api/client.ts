@@ -1,5 +1,6 @@
 import { ApiError, type ApiErrorBody } from '../lib/api-error';
 import { tokenStorage } from '../lib/token';
+import { USE_MOCK } from '../mock/config';
 const BASE_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:4000/api'
 type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 interface RequestOptions {
@@ -17,6 +18,19 @@ export async function request<T>(
   body?: unknown,
   options: RequestOptions = {},
 ): Promise<T> {
+  // Demo mode: answer from the in-browser mock backend instead of the network.
+  if (USE_MOCK) {
+    try {
+      const { mockRequest } = await import('../mock/handler');
+      return await mockRequest<T>(method, path, body);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401 && path !== '/auth/login' && !options.silent401) {
+        onUnauthorized?.();
+      }
+      throw err;
+    }
+  }
+
   const token = tokenStorage.get();
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
